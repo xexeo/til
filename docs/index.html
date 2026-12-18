@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TIL — Today I Learned by Geraldo Xexéo</title>
-  <meta name="description" content="Short technical notes and discoveries on LaTeX, GitHub, Colors, Interactive Fiction, Python, and Computer Science.">
+  <title>Today I Learned — Geraldo Xexéo</title>
+  <meta name="description" content="Short, searchable notes on LaTeX, GitHub, Overleaf, Twine, colours and other small things learned along the way. The index updates itself with every push.">
   <meta name="author" content="Geraldo Xexéo">
   <meta name="theme-color" content="#065F46">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -13,40 +13,56 @@
 <body>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="nav-brand" href="./"><img src="assets/logo.svg" alt="xexeo TIL"></a>
+      <a class="nav-brand" href="./"><img src="assets/logo.svg" alt="Today I Learned"></a>
       <nav class="nav-links">
-        <a href="#topics">Topics</a><a href="#browse">Browse</a>
+        <a href="#notes">Notes</a>
+        <a href="#how">How it works</a>
         <a class="nav-gh" href="https://github.com/xexeo/til">GitHub ↗</a>
       </nav>
     </div>
   </header>
+
   <main>
     <section class="hero">
       <div class="wrap">
-        <img class="hero-logo" src="assets/logo.svg" alt="xexeo TIL">
-        <h1>Small, useful things <em>learned along the way</em>.</h1>
-        <p class="lead">Inspired by Simon Willison’s TIL format: concise, searchable notes on LaTeX, GitHub workflows, color palettes, Interactive Fiction, and software engineering.</p>
-        <div class="badges"><span class="badge">Knowledge Base</span><span class="badge">LaTeX · GitHub · IF · Colors</span><span class="badge">Open Notes</span></div>
-        <div class="cta-row"><a class="btn btn-primary" href="https://github.com/xexeo/til">Browse All Notes on GitHub ↗</a></div>
+        <p class="eyebrow">A learning journal · Geraldo Xexéo</p>
+        <h1>Small things <em>learned along the way</em>, written down once.</h1>
+        <p class="lead">Concise notes on LaTeX, GitHub, Overleaf, Interactive Fiction and more. Some are in Portuguese, my first language.</p>
+        <label class="hero-search">
+          <span class="sr-only">Search notes</span>
+          <input id="q" type="search" placeholder="Search the notes: latexmk, actions, twine…" autocomplete="off">
+        </label>
+        <div class="hero-stats" id="stats" aria-live="polite"></div>
       </div>
     </section>
-    
-<section id="topics">
-  <div class="wrap">
-    <h2>Topic Folders</h2>
-    <div class="downloads">
-      <a class="dl-item" href="https://github.com/xexeo/til/tree/master/LaTeX"><div><strong>LaTeX</strong><small>Packages, TikZ, formatting tricks</small></div><span class="dl-tag">Folder ↗</span></a>
-      <a class="dl-item" href="https://github.com/xexeo/til/tree/master/GitHub"><div><strong>GitHub</strong><small>Workflows, Pages, CLI recipes</small></div><span class="dl-tag">Folder ↗</span></a>
-      <a class="dl-item" href="https://github.com/xexeo/til/tree/master/Interactive%20Fiction"><div><strong>Interactive Fiction</strong><small>Inform 7, Twine, narrative design</small></div><span class="dl-tag">Folder ↗</span></a>
-      <a class="dl-item" href="https://github.com/xexeo/til/tree/master/Colors"><div><strong>Colors</strong><small>Palettes, contrast, visual design</small></div><span class="dl-tag">Folder ↗</span></a>
-    </div>
-  </div>
-</section>
+
+    <section id="notes">
+      <div class="wrap">
+        <div class="filter-bar" id="chips" role="group" aria-label="Filter by topic"></div>
+        <p class="result-line" id="result"></p>
+        <div id="topics" class="topics"></div>
+        <p id="empty" class="empty" hidden>No note matches your search.</p>
+        <noscript><p class="empty">The index is built with JavaScript from the repository. Browse the notes directly on <a href="https://github.com/xexeo/til">GitHub</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap">
+        <h2>An index that writes itself</h2>
+        <div class="how">
+          <div class="how-step"><span>1</span><p>Add a Markdown file to a topic folder of the <a href="https://github.com/xexeo/til">repository</a>, or create a new folder for a new topic.</p></div>
+          <div class="how-step"><span>2</span><p>On every push, a GitHub Action runs <code>newtils.py</code>, which walks the folders and rebuilds the index in <code>README.md</code>.</p></div>
+          <div class="how-step"><span>3</span><p>This page reads that index and redraws itself: topics, counts and search stay in step with no manual work.</p></div>
+        </div>
+        <p class="credit">The format follows <a href="https://simonwillison.net/2020/Apr/20/self-rewriting-readme/">Simon Willison’s self-rewriting README</a> and <a href="https://github.com/jbranchaud/til">John Branchaud’s TIL</a>: “a collection of concise write-ups on small things I learn day to day.”</p>
+      </div>
+    </section>
   </main>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img src="assets/logo.svg" alt="xexeo TIL">
+        <img src="assets/logo.svg" alt="Today I Learned">
         <p>© 2026 <a href="https://xexeo.net">Geraldo Xexéo</a> · Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.</p>
       </div>
       <div class="footer-links">
@@ -56,6 +72,6 @@
       </div>
     </div>
   </footer>
-  
+  <script src="app.js"></script>
 </body>
 </html>
